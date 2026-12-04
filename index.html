@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KATE'S ENGLISH — Vocabulary &amp; AI Sentence Trainer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Nunito, Inter & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'Inter', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+            brand: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            kateYellow: '#fcc438',
+            kateBlue: '#22b2f5',
+            kateLime: '#a7ed48',
+            kateBg: '#f8fafc',
+          },
+          boxShadow: {
+            'card': '0 10px 30px -5px rgba(15, 23, 42, 0.05), 0 4px 10px -3px rgba(15, 23, 42, 0.03)',
+            'card-hover': '0 16px 36px -6px rgba(34, 178, 245, 0.16), 0 6px 14px -4px rgba(15, 23, 42, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-reveal {
+      animation: fadeSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .logo-badge:hover .wave-bar {
+      animation: wavePulse 0.7s ease-in-out infinite alternate;
+    }
+    @keyframes wavePulse {
+      0% { transform: scaleY(0.75); }
+      100% { transform: scaleY(1.25); }
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+    .spinner {
+      animation: spinSlow 0.85s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 font-sans antialiased min-h-screen relative overflow-x-hidden selection:bg-[#22b2f5]/20 selection:text-slate-900">
+
+  <!-- ==================== FIXED CORNER DECORATIONS & LOGO (KATE'S ENGLISH Theme) ==================== -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <!-- Top-Left Golden-Yellow Blob -->
+    <div class="absolute top-0 left-0 w-36 h-28 sm:w-52 sm:h-36 md:w-64 md:h-44 bg-[#fcc438] rounded-br-[64px] sm:rounded-br-[88px] md:rounded-br-[110px] shadow-sm transition-all duration-300"></div>
+
+    <!-- Top-Right Sky-Blue Blob -->
+    <div class="absolute top-0 right-0 w-32 h-28 sm:w-48 sm:h-36 md:w-64 md:h-44 bg-[#22b2f5] rounded-bl-[64px] sm:rounded-bl-[88px] md:rounded-bl-[110px] shadow-sm transition-all duration-300"></div>
+
+    <!-- Bottom-Left Layered Sky-Blue & Lime-Green Blobs -->
+    <div class="absolute bottom-0 left-0 w-36 h-24 sm:w-52 sm:h-32 md:w-64 md:h-36 bg-[#22b2f5] rounded-tr-[64px] sm:rounded-tr-[84px] md:rounded-tr-[100px]"></div>
+    <div class="absolute bottom-0 left-0 w-24 h-16 sm:w-36 sm:h-20 md:w-44 md:h-24 bg-[#a7ed48] rounded-tr-[44px] sm:rounded-tr-[60px] md:rounded-tr-[72px]"></div>
+
+    <!-- Bottom-Right Layered Golden-Yellow & Lime-Green Blobs -->
+    <div class="absolute bottom-0 right-0 w-40 h-28 sm:w-56 sm:h-36 md:w-72 md:h-44 bg-[#fcc438] rounded-tl-[72px] sm:rounded-tl-[96px] md:rounded-tl-[120px]"></div>
+    <div class="absolute bottom-0 right-0 w-32 h-20 sm:w-44 sm:h-24 md:w-56 md:h-32 bg-[#a7ed48] rounded-tl-[48px] sm:rounded-tl-[64px] md:rounded-tl-[80px] rounded-bl-[24px] mb-2 sm:mb-3 md:mb-4"></div>
+  </div>
+
+  <!-- Circular KATE'S ENGLISH Audio-Waveform Badge -->
+  <a href="#top" class="logo-badge fixed top-2.5 left-2.5 sm:top-4 sm:left-5 z-30 w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full bg-white border-2 border-[#fcc438] shadow-md flex flex-col items-center justify-center p-1.5 text-center select-none transition-transform hover:scale-105" title="KATE'S ENGLISH">
+    <span class="font-brand font-black text-[7px] sm:text-[8.5px] md:text-[10px] tracking-tight text-slate-900 leading-none">
+      KATE'S ENGLISH
+    </span>
+    <!-- Colorful Audio Waveform SVG -->
+    <svg class="w-10 h-4 sm:w-12 sm:h-5 md:w-14 md:h-6 mt-1" viewBox="0 0 64 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect class="wave-bar" x="4" y="10" width="2.5" height="4" rx="1.25" fill="#fcc438" style="transform-origin: center; animation-delay: 0.05s" />
+      <rect class="wave-bar" x="9" y="7" width="2.5" height="10" rx="1.25" fill="#22b2f5" style="transform-origin: center; animation-delay: 0.15s" />
+      <rect class="wave-bar" x="14" y="4" width="2.5" height="16" rx="1.25" fill="#a7ed48" style="transform-origin: center; animation-delay: 0.25s" />
+      <rect class="wave-bar" x="19" y="8" width="2.5" height="8" rx="1.25" fill="#f43f5e" style="transform-origin: center; animation-delay: 0.1s" />
+      <rect class="wave-bar" x="24" y="3" width="2.5" height="18" rx="1.25" fill="#22b2f5" style="transform-origin: center; animation-delay: 0.3s" />
+      <rect class="wave-bar" x="29" y="6" width="2.5" height="12" rx="1.25" fill="#fcc438" style="transform-origin: center; animation-delay: 0.2s" />
+      <rect class="wave-bar" x="34" y="2" width="2.5" height="20" rx="1.25" fill="#a7ed48" style="transform-origin: center; animation-delay: 0.35s" />
+      <rect class="wave-bar" x="39" y="6" width="2.5" height="12" rx="1.25" fill="#8b5cf6" style="transform-origin: center; animation-delay: 0.15s" />
+      <rect class="wave-bar" x="44" y="4" width="2.5" height="16" rx="1.25" fill="#22b2f5" style="transform-origin: center; animation-delay: 0.25s" />
+      <rect class="wave-bar" x="49" y="8" width="2.5" height="8" rx="1.25" fill="#fcc438" style="transform-origin: center; animation-delay: 0.05s" />
+      <rect class="wave-bar" x="54" y="7" width="2.5" height="10" rx="1.25" fill="#a7ed48" style="transform-origin: center; animation-delay: 0.2s" />
+      <rect class="wave-bar" x="59" y="10" width="2.5" height="4" rx="1.25" fill="#f43f5e" style="transform-origin: center; animation-delay: 0.1s" />
+    </svg>
+  </a>
+
+  <!-- ==================== STICKY TOP PROGRESS & NAVIGATION BAR ==================== -->
+  <div class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200/70 shadow-xs">
+    <div class="max-w-5xl mx-auto pl-20 pr-4 sm:pl-28 sm:pr-6 md:pl-32 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Quick Section Jump Links -->
+      <nav class="hidden md:flex items-center gap-1.5 text-xs font-bold">
+        <a href="#section-verbs" class="px-3 py-1.5 rounded-xl bg-[#fcc438]/25 hover:bg-[#fcc438]/40 text-slate-800 transition-colors">
+          1. 15 Дієслів
+        </a>
+        <a href="#section-pronouns" class="px-3 py-1.5 rounded-xl bg-[#22b2f5]/15 hover:bg-[#22b2f5]/30 text-sky-900 transition-colors">
+          2. Займенники
+        </a>
+        <a href="#section-structure" class="px-3 py-1.5 rounded-xl bg-[#a7ed48]/30 hover:bg-[#a7ed48]/50 text-slate-800 transition-colors">
+          3. Структура
+        </a>
+        <a href="#section-practice" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors">
+          4. AI Практика (10)
+        </a>
+      </nav>
+
+      <!-- Live Progress Counter -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <div class="flex items-center gap-1.5 bg-[#a7ed48]/30 px-3 py-1.5 rounded-xl border border-[#a7ed48]/70 text-xs sm:text-sm">
+          <span class="text-slate-700 font-semibold">Completed:</span>
+          <span id="completed-count" class="font-black text-slate-900">0 / 10</span>
+        </div>
+        <button
+          type="button"
+          onclick="openResetModal()"
+          class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-[#fcc438]/35 px-3 py-1.5 rounded-xl transition-colors cursor-pointer"
+          title="Очистити всі відповіді"
+        >
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">Reset</span>
+        </button>
+      </div>
+    </div>
+    <!-- Thin Progress Bar -->
+    <div class="w-full h-1.5 bg-slate-100">
+      <div
+        id="progress-bar"
+        class="h-full bg-gradient-to-r from-[#fcc438] via-[#a7ed48] to-[#22b2f5] transition-all duration-500 ease-out"
+        style="width: 0%"
+      ></div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <div id="top" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-10 pb-28 sm:pb-32 space-y-10">
+
+    <!-- Hero Header Card -->
+    <header class="bg-white/95 backdrop-blur-sm rounded-[24px] shadow-card border border-slate-100 p-6 sm:p-8 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#22b2f5]/15 text-[#0284C7] text-xs font-extrabold tracking-wide uppercase mb-3">
+        <span class="w-2 h-2 rounded-full bg-[#22b2f5]"></span>
+        Interactive Vocabulary &amp; AI Speaking/Writing Trainer
+      </div>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug">
+        Learn 15 Simple Verbs &amp; Build Your Own Sentences!
+      </h1>
+      <p class="text-xs sm:text-sm md:text-base text-slate-500 font-semibold mt-2 max-w-2xl mx-auto">
+        Вивчи 15 базових дієслів, повтори особові займенники та структуру речення, а потім відповідай на 10 запитань — AI-помічник миттєво перевірить твої речення та пояснить помилки!
+      </p>
+    </header>
+
+    <!-- ==================== SECTION 1: 15 SIMPLE VERBS GRID ==================== -->
+    <section id="section-verbs" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4 px-1">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-[#fcc438]/30 px-2.5 py-0.5 rounded-lg mb-1">
+            Step 1 • Vocabulary
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            15 Простих Дієслів <span class="text-slate-400 font-bold text-base sm:text-lg">/ 15 Simple Verbs</span>
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 font-semibold flex items-center gap-1.5">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#22b2f5]/20 text-[#0284C7] text-xs">🔊</span>
+          Натисни на картку або динамік, щоб почути вимову
+        </p>
+      </div>
+
+      <!-- Responsive Grid: 2 cols mobile, 3 cols tablet, 5 cols desktop -->
+      <div id="verbs-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: SUBJECT PRONOUNS ==================== -->
+    <section id="section-pronouns" class="scroll-mt-20 bg-white/95 rounded-[24px] shadow-card border border-slate-100 p-5 sm:p-7">
+      <div class="mb-5">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-sky-800 bg-[#22b2f5]/20 px-2.5 py-0.5 rounded-lg mb-1">
+          Step 2 • Grammar Basics
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+          Особові займенники <span class="text-slate-400 font-bold text-base sm:text-lg">/ Subject Pronouns</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+          Запам'ятай, яка форма дієслова <strong class="text-slate-700">TO BE</strong> (<code class="text-sky-700 font-bold">am / is / are</code>) та яке закінчення активного дієслова (<code class="text-emerald-700 font-bold">V</code> чи <code class="text-amber-700 font-bold">V+s</code>) використовується з кожним займенником:
+        </p>
+      </div>
+
+      <div id="pronouns-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: SENTENCE STRUCTURE REMINDER ==================== -->
+    <section id="section-structure" class="scroll-mt-20 bg-white/95 rounded-[24px] shadow-card border border-slate-100 p-5 sm:p-7">
+      <div class="mb-5">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-lime-900 bg-[#a7ed48]/40 px-2.5 py-0.5 rounded-lg mb-1">
+          Step 3 • Sentence Formulas
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+          Нагадування: Структура речення <span class="text-slate-400 font-bold text-base sm:text-lg">/ Sentence Structure</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Card A: Active Verbs -->
+        <div class="rounded-2xl p-5 bg-gradient-to-br from-[#a7ed48]/20 via-[#a7ed48]/10 to-white border-2 border-[#a7ed48]/60">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <span class="w-8 h-8 rounded-xl bg-[#a7ed48] text-slate-900 font-black text-sm flex items-center justify-center shadow-xs">
+              ⚡
+            </span>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">Active Verbs (Дія — Present Simple)</h3>
+              <p class="text-xs text-slate-500 font-semibold">Коли є дія (work, read, eat, sleep...)</p>
+            </div>
+          </div>
+
+          <div class="bg-white/90 rounded-xl p-3 border border-[#a7ed48]/50 text-xs sm:text-sm font-extrabold text-slate-800">
+            Subject + Verb <span class="text-amber-600">(+s для he/she/it)</span> + Object + Place + Time
+          </div>
+
+          <div class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-700">
+            <p class="flex items-start gap-2">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span><em>I <strong>read</strong> books at home every evening.</em> — Я читаю книжки вдома щовечора.</span>
+            </p>
+            <p class="flex items-start gap-2">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span><em>My mother <strong>cooks</strong> dinner every day.</em> — Моя мама готує вечерю щодня.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Card B: Verb TO BE -->
+        <div class="rounded-2xl p-5 bg-gradient-to-br from-[#22b2f5]/15 via-[#22b2f5]/5 to-white border-2 border-[#22b2f5]/50">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <span class="w-8 h-8 rounded-xl bg-[#22b2f5] text-white font-black text-sm flex items-center justify-center shadow-xs">
+              ★
+            </span>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">Verb TO BE (Стан / Хто? Який? Де?)</h3>
+              <p class="text-xs text-slate-500 font-semibold">Коли НЕМАЄ дії (опис, місце, стан)</p>
+            </div>
+          </div>
+
+          <div class="bg-white/90 rounded-xl p-3 border border-[#22b2f5]/40 text-xs sm:text-sm font-extrabold text-slate-800">
+            Subject + <span class="text-[#0284C7]">am / is / are</span> + Noun / Adjective / Place
+          </div>
+
+          <div class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-700">
+            <p class="flex items-start gap-2">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span><em>I <strong>am</strong> energetic today.</em> — Я енергійний сьогодні.</span>
+            </p>
+            <p class="flex items-start gap-2">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span><em>My parents <strong>are</strong> at home now.</em> — Мої батьки зараз вдома.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Golden Rule Callout -->
+      <div class="mt-4 p-3.5 sm:p-4 rounded-2xl bg-[#fcc438]/20 border border-[#fcc438]/70 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#fcc438] text-slate-900 font-black shrink-0 w-fit">
+          💡 Золоте правило
+        </span>
+        <p class="text-slate-800 font-semibold">
+          Ніколи не змішуй <strong>am / is / are</strong> з початковою формою активного дієслова!
+          <span class="inline-block ml-1 px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">❌ I am work</span>
+          <span class="mx-1">→</span>
+          <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">✅ I work</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: INTERACTIVE AI SENTENCE WRITING PRACTICE (10 QUESTIONS) ==================== -->
+    <section id="section-practice" class="scroll-mt-20">
+      <div class="bg-white/95 rounded-[24px] shadow-card border border-slate-100 p-5 sm:p-7 mb-6">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-purple-800 bg-purple-100 px-2.5 py-0.5 rounded-lg mb-1">
+          Step 4 • AI Sentence Practice
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+          Практика: Склади речення сам <span class="text-slate-400 font-bold text-base sm:text-lg">/ Answer &amp; Check with AI</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+          Дай повну відповідь англійською мовою на кожне з 10 запитань, використовуючи вивчені дієслова або дієслово <strong class="text-slate-800">to be</strong>. Натисни <strong class="text-[#0284C7]">«Check Answer / Перевірити»</strong> — AI-вчитель перевірить граматику, порядок слів та пояснить усе англійською й українською мовами!
+        </p>
+      </div>
+
+      <!-- 10 Question Prompt Cards Container -->
+      <div id="practice-container" class="space-y-5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Completion Banner (Appears when 10/10 answered) -->
+      <div id="completion-banner" class="hidden mt-8 bg-white rounded-[24px] shadow-card border-2 border-[#a7ed48] p-6 sm:p-8 text-center animate-reveal">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-[#fcc438]/30 flex items-center justify-center text-3xl mb-3">
+          🎓
+        </div>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          Вітаємо! Усі 10 завдань виконано!
+        </h3>
+        <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-xl mx-auto">
+          Ти чудово попрацював над побудовою речень з активними дієсловами та дієсловом <strong>TO BE</strong>. Можеш відредагувати будь-яку відповідь вище або почати тренування заново!
+        </p>
+        <button
+          type="button"
+          onclick="openResetModal()"
+          class="mt-5 inline-flex items-center justify-center gap-2 bg-[#22b2f5] hover:bg-[#0284C7] text-white font-extrabold text-sm sm:text-base px-7 py-3 rounded-2xl shadow-md hover:shadow-lg transition-all cursor-pointer"
+        >
+          <span>Practice Again / Тренуватися знову</span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== CUSTOM RESET CONFIRMATION MODAL ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+    <div class="bg-white rounded-[22px] max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center animate-reveal">
+      <div class="w-12 h-12 rounded-2xl bg-[#fcc438]/30 text-amber-700 flex items-center justify-center mx-auto mb-3 text-xl font-black">
+        ↺
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900">Очистити всі відповіді?</h3>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+        Усі написані речення та перевірки AI будуть очищені, і ти зможеш виконати вправу знову.
+      </p>
+      <div class="mt-5 flex items-center justify-center gap-3">
+        <button
+          type="button"
+          onclick="closeResetModal()"
+          class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors cursor-pointer"
+        >
+          Скасувати
+        </button>
+        <button
+          type="button"
+          onclick="confirmReset()"
+          class="flex-1 py-2.5 px-4 rounded-xl bg-[#22b2f5] hover:bg-[#0284C7] text-white font-bold text-sm transition-colors cursor-pointer"
+        >
+          Так, очистити
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION DATA & AI EVALUATION LOGIC ==================== -->
+  <script>
+    // 1. Dataset: 15 Simple Verbs
+    const verbsData = [
+      { id: 1,  verb: 'work',   emoji: '💼', ua: 'працювати',            bg: 'from-amber-50 to-white' },
+      { id: 2,  verb: 'study',  emoji: '📚', ua: 'навчатися / вчити',    bg: 'from-sky-50 to-white' },
+      { id: 3,  verb: 'play',   emoji: '⚽', ua: 'грати',                bg: 'from-lime-50 to-white' },
+      { id: 4,  verb: 'read',   emoji: '📖', ua: 'читати',               bg: 'from-amber-50 to-white' },
+      { id: 5,  verb: 'watch',  emoji: '📺', ua: 'дивитися',             bg: 'from-sky-50 to-white' },
+      { id: 6,  verb: 'cook',   emoji: '🍳', ua: 'готувати їжу',         bg: 'from-lime-50 to-white' },
+      { id: 7,  verb: 'drink',  emoji: '☕', ua: 'пити',                 bg: 'from-amber-50 to-white' },
+      { id: 8,  verb: 'eat',    emoji: '🥗', ua: 'їсти',                 bg: 'from-sky-50 to-white' },
+      { id: 9,  verb: 'travel', emoji: '✈️', ua: 'подорожувати',         bg: 'from-lime-50 to-white' },
+      { id: 10, verb: 'swim',   emoji: '🏊', ua: 'плавати',              bg: 'from-amber-50 to-white' },
+      { id: 11, verb: 'walk',   emoji: '🚶', ua: 'гуляти / ходити пішки', bg: 'from-sky-50 to-white' },
+      { id: 12, verb: 'listen', emoji: '🎧', ua: 'слухати',              bg: 'from-lime-50 to-white' },
+      { id: 13, verb: 'speak',  emoji: '🗣️', ua: 'говорити / розмовляти', bg: 'from-amber-50 to-white' },
+      { id: 14, verb: 'sleep',  emoji: '😴', ua: 'спати',                bg: 'from-sky-50 to-white' },
+      { id: 15, verb: 'live',   emoji: '🏡', ua: 'жити',                 bg: 'from-lime-50 to-white' }
+    ];
+
+    // 2. Dataset: 7 Subject Pronouns
+    const pronounsData = [
+      { pronoun: 'I',    emoji: '🙋', ua: 'я',        toBe: 'am',  verbForm: 'V (work)',    accent: 'border-[#fcc438] bg-[#fcc438]/15', badgeToBe: 'bg-[#fcc438] text-slate-900' },
+      { pronoun: 'You',  emoji: '🫵', ua: 'ти / ви',  toBe: 'are', verbForm: 'V (work)',    accent: 'border-[#22b2f5] bg-[#22b2f5]/10', badgeToBe: 'bg-[#22b2f5] text-white' },
+      { pronoun: 'He',   emoji: '👨', ua: 'він',      toBe: 'is',  verbForm: 'V+s (works)', accent: 'border-[#a7ed48] bg-[#a7ed48]/20', badgeToBe: 'bg-emerald-600 text-white' },
+      { pronoun: 'She',  emoji: '👩', ua: 'вона',     toBe: 'is',  verbForm: 'V+s (works)', accent: 'border-[#a7ed48] bg-[#a7ed48]/20', badgeToBe: 'bg-emerald-600 text-white' },
+      { pronoun: 'It',   emoji: '🐱', ua: 'воно / це', toBe: 'is', verbForm: 'V+s (works)', accent: 'border-[#a7ed48] bg-[#a7ed48]/20', badgeToBe: 'bg-emerald-600 text-white' },
+      { pronoun: 'We',   emoji: '👨‍👩‍👧', ua: 'ми',      toBe: 'are', verbForm: 'V (work)',    accent: 'border-[#22b2f5] bg-[#22b2f5]/10', badgeToBe: 'bg-[#22b2f5] text-white' },
+      { pronoun: 'They', emoji: '👥', ua: 'вони',     toBe: 'are', verbForm: 'V (work)',    accent: 'border-[#22b2f5] bg-[#22b2f5]/10', badgeToBe: 'bg-[#22b2f5] text-white' }
+    ];
+
+    // 3. Dataset: 10 Interactive Practice Questions
+    const practiceQuestions = [
+      {
+        id: 1,
+        type: 'Active Verbs',
+        questionEn: 'What do you like to do in your free time?',
+        questionUa: 'Що ти любиш робити у вільний час?',
+        hint: 'Use verbs like: read, watch, play, walk, listen, swim... (Example: I like to read books and walk in the park.)',
+        placeholder: 'Type your answer here... (e.g. In my free time I read books and listen to music.)'
+      },
+      {
+        id: 2,
+        type: 'Active Verbs',
+        questionEn: 'Where do you live and where do you work or study?',
+        questionUa: 'Де ти живеш і де ти працюєш або навчаєшся?',
+        hint: 'Active verbs: live, work, study (Remember: do NOT use "am" before live/work/study!)',
+        placeholder: 'Type your answer here... (e.g. I live in Kyiv and I work in an office.)'
+      },
+      {
+        id: 3,
+        type: 'Verb TO BE',
+        questionEn: 'Are you tired or energetic today? Why?',
+        questionUa: 'Ти втомлений чи енергійний сьогодні? Чому?',
+        hint: 'Verb TO BE: I am tired / I am energetic because...',
+        placeholder: 'Type your answer here... (e.g. I am energetic today because I sleep well.)'
+      },
+      {
+        id: 4,
+        type: 'Active Verbs',
+        questionEn: 'What do you usually eat and drink for breakfast?',
+        questionUa: 'Що ти зазвичай їси та п\'єш на сніданок?',
+        hint: 'Active verbs: eat, drink (Example: I usually eat eggs and drink coffee.)',
+        placeholder: 'Type your answer here... (e.g. I usually eat toast and drink tea.)'
+      },
+      {
+        id: 5,
+        type: 'Verb TO BE',
+        questionEn: 'Who is your best friend and what is he or she like?',
+        questionUa: 'Хто твій найкращий друг/подруга і який він/вона?',
+        hint: 'Verb TO BE: My best friend is... He/She is kind, smart, funny...',
+        placeholder: 'Type your answer here... (e.g. My best friend is Anna. She is very kind and smart.)'
+      },
+      {
+        id: 6,
+        type: 'Active Verbs',
+        questionEn: 'How often do you watch movies or listen to music?',
+        questionUa: 'Як часто ти дивишся фільми або слухаєш музику?',
+        hint: 'Active verbs: watch, listen (Notice: listen TO music! Use: every day, often, sometimes...)',
+        placeholder: 'Type your answer here... (e.g. I listen to music every day and watch movies on weekends.)'
+      },
+      {
+        id: 7,
+        type: 'Verb TO BE',
+        questionEn: 'Where are you right now, and are your parents at home?',
+        questionUa: 'Де ти зараз, і чи твої батьки вдома?',
+        hint: 'Verb TO BE: I am at home / at work... My parents are at home / are not at home.',
+        placeholder: 'Type your answer here... (e.g. I am at home right now, and my parents are at work.)'
+      },
+      {
+        id: 8,
+        type: 'Active Verbs',
+        questionEn: 'What languages do you speak, and what do you read in English?',
+        questionUa: 'Якими мовами ти розмовляєш і що читаєш англійською?',
+        hint: 'Active verbs: speak, read (Remember: languages start with a capital letter: Ukrainian, English)',
+        placeholder: 'Type your answer here... (e.g. I speak Ukrainian and English. I read short stories in English.)'
+      },
+      {
+        id: 9,
+        type: 'Active Verbs',
+        questionEn: 'Does your family travel in summer, or do you swim in the sea?',
+        questionUa: 'Твоя сім\'я подорожує влітку, чи ви плаваєте в морі?',
+        hint: 'Active verbs: travel, swim (Note: "My family travels" or "We travel and swim in the sea.")',
+        placeholder: 'Type your answer here... (e.g. Yes, we travel every summer and swim in the sea.)'
+      },
+      {
+        id: 10,
+        type: 'Active Verbs',
+        questionEn: 'What time do you usually sleep, and who cooks dinner in your family?',
+        questionUa: 'О котрій годині ти зазвичай лягаєш спати, і хто готує вечерю у твоїй сім\'ї?',
+        hint: 'Active verbs: sleep, cook (Remember -s for he/she: My mother cooks / My dad cooks!)',
+        placeholder: 'Type your answer here... (e.g. I usually sleep at 11 pm, and my mother cooks dinner.)'
+      }
+    ];
+
+    // State per question: { [id]: { input: string, loading: boolean, feedback: object | null } }
+    let practiceState = {};
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderVerbsGrid();
+      renderPronounsGrid();
+      renderPracticeCards();
+      updateProgress();
+    });
+
+    // Speak verb aloud using Web Speech API
+    function speakWord(word, btnEl) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(word);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+      }
+      if (btnEl) {
+        btnEl.classList.add('scale-125', 'text-[#0284C7]');
+        setTimeout(() => {
+          btnEl.classList.remove('scale-125', 'text-[#0284C7]');
+        }, 350);
+      }
+    }
+
+    // Render 15 Simple Verbs Square Grid
+    function renderVerbsGrid() {
+      const grid = document.getElementById('verbs-grid');
+      grid.innerHTML = verbsData.map(item => `
+        <div
+          onclick="speakWord('${item.verb}', this.querySelector('.speaker-btn'))"
+          class="group relative aspect-square bg-gradient-to-b ${item.bg} rounded-[20px] border border-slate-200/80 hover:border-[#22b2f5] shadow-card hover:shadow-card-hover transition-all duration-200 p-3.5 sm:p-4 flex flex-col items-center justify-between text-center cursor-pointer select-none"
+        >
+          <!-- Top Row: Number & Audio Speaker -->
+          <div class="w-full flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">
+              #${item.id}
+            </span>
+            <button
+              type="button"
+              aria-label="Pronounce ${item.verb}"
+              class="speaker-btn w-7 h-7 rounded-full bg-white border border-slate-200/80 group-hover:border-[#22b2f5] flex items-center justify-center text-slate-500 group-hover:text-[#0284C7] transition-transform shadow-2xs"
+            >
+              🔊
+            </button>
+          </div>
+
+          <!-- Center Illustration -->
+          <div class="text-4xl sm:text-5xl transform group-hover:scale-110 transition-transform duration-200 my-1">
+            ${item.emoji}
+          </div>
+
+          <!-- Bottom Verb & Ukrainian Translation -->
+          <div class="w-full">
+            <div class="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-tight">
+              ${item.verb}
+            </div>
+            <div class="text-[11px] sm:text-xs font-bold text-slate-500 mt-0.5 leading-snug line-clamp-1">
+              ${item.ua}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render 7 Subject Pronouns Cards
+    function renderPronounsGrid() {
+      const grid = document.getElementById('pronouns-grid');
+      grid.innerHTML = pronounsData.map(p => `
+        <div class="rounded-2xl border-2 ${p.accent} p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 transition-transform hover:-translate-y-0.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">${p.emoji}</span>
+              <div>
+                <span class="text-lg sm:text-xl font-black text-slate-900">${p.pronoun}</span>
+                <span class="block text-xs font-bold text-slate-500">${p.ua}</span>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-black ${p.badgeToBe} shadow-2xs">
+              ${p.toBe}
+            </span>
+          </div>
+          <div class="pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px] sm:text-xs">
+            <span class="text-slate-500 font-semibold">Active verb:</span>
+            <code class="font-extrabold text-slate-800 bg-white/80 px-2 py-0.5 rounded-md border border-slate-200/70">
+              ${p.verbForm}
+            </code>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render 10 Interactive Practice Question Cards
+    function renderPracticeCards() {
+      const container = document.getElementById('practice-container');
+      container.innerHTML = '';
+
+      practiceQuestions.forEach(q => {
+        const state = practiceState[q.id] || { input: '', loading: false, feedback: null };
+        const isToBe = q.type === 'Verb TO BE';
+        const badgeStyle = isToBe
+          ? 'bg-[#22b2f5]/15 text-[#0284C7] border-[#22b2f5]/30'
+          : 'bg-[#a7ed48]/35 text-lime-950 border-[#a7ed48]/70';
+
+        const card = document.createElement('article');
+        card.id = `practice-card-${q.id}`;
+        card.className = 'bg-white rounded-[22px] shadow-card hover:shadow-card-hover transition-shadow duration-300 border border-slate-100 p-5 sm:p-7';
+
+        let feedbackHtml = '';
+        if (state.feedback) {
+          const fb = state.feedback;
+          const isGood = fb.isCorrect;
+          const boxBorder = isGood ? 'border-emerald-300 bg-emerald-50/70' : 'border-amber-300 bg-amber-50/70';
+          const statusBadge = isGood
+            ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow-2xs">✅ Great Job! / Чудово!</span>`
+            : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-500 text-white text-xs sm:text-sm font-extrabold shadow-2xs">💡 Almost! Let's fix a small mistake / Майже! Виправмо помилку</span>`;
+
+          const correctedBlock = fb.correctedSentence
+            ? `
+              <div class="mt-3 p-3.5 rounded-xl bg-white border border-slate-200/80">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">
+                  ${isGood ? 'Natural / Polished Version (Правильний варіант):' : 'Corrected Sentence (Виправлений варіант):'}
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-sm sm:text-base font-extrabold text-emerald-800">
+                    "${fb.correctedSentence}"
+                  </p>
+                  <button
+                    type="button"
+                    onclick="speakWord('${fb.correctedSentence.replace(/'/g, "\\'")}', this)"
+                    class="w-8 h-8 rounded-full bg-slate-100 hover:bg-[#22b2f5]/20 flex items-center justify-center text-sm shrink-0 cursor-pointer"
+                    title="Прослухати правильне речення"
+                  >
+                    🔊
+                  </button>
+                </div>
+              </div>
+            `
+            : '';
+
+          feedbackHtml = `
+            <div class="mt-4 p-4 sm:p-5 rounded-2xl border-2 ${boxBorder} animate-reveal">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                ${statusBadge}
+                <button
+                  type="button"
+                  onclick="clearSingleFeedback(${q.id})"
+                  class="text-xs font-bold text-slate-500 hover:text-slate-800 underline cursor-pointer"
+                >
+                  Try Again / Спробувати ще раз
+                </button>
+              </div>
+
+              ${correctedBlock}
+
+              <div class="mt-3.5 grid grid-cols-1 md:grid-cols-2 gap-3">
+                <!-- English Analysis -->
+                <div class="p-3.5 rounded-xl bg-white/90 border border-slate-200/60">
+                  <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#0284C7] mb-1">
+                    🇬🇧 Teacher's Feedback (English)
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-semibold">
+                    ${fb.explanationEn}
+                  </p>
+                </div>
+
+                <!-- Ukrainian Analysis -->
+                <div class="p-3.5 rounded-xl bg-white/90 border border-slate-200/60">
+                  <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 mb-1">
+                    🇺🇦 Пояснення українською
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-semibold">
+                    ${fb.explanationUa}
+                  </p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3 sm:gap-4">
+            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#fcc438]/40 text-slate-900 font-black text-sm sm:text-base flex items-center justify-center shrink-0 mt-0.5">
+              ${q.id}
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-lg border text-[11px] font-extrabold ${badgeStyle}">
+                  ${q.type}
+                </span>
+              </div>
+
+              <!-- Question in English & Ukrainian -->
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                    ${q.questionEn}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-500 italic mt-0.5">
+                    ${q.questionUa}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onclick="speakWord('${q.questionEn.replace(/'/g, "\\'")}', this)"
+                  class="w-8 h-8 rounded-full bg-slate-50 hover:bg-[#22b2f5]/20 border border-slate-200/80 flex items-center justify-center text-sm shrink-0 cursor-pointer"
+                  title="Прослухати запитання"
+                >
+                  🔊
+                </button>
+              </div>
+
+              <!-- Helpful Grammar/Verb Hint -->
+              <div class="mt-2.5 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/60 text-[11px] sm:text-xs text-slate-600 font-semibold">
+                💡 <span class="text-slate-700">Підказка:</span> ${q.hint}
+              </div>
+
+              <!-- Student Input Box + Submit Button -->
+              <form onsubmit="handleCheckAnswer(event, ${q.id})" class="mt-3.5 flex flex-col sm:flex-row gap-2.5">
+                <input
+                  type="text"
+                  id="input-${q.id}"
+                  value="${escapeHtml(state.input)}"
+                  oninput="updateInputState(${q.id}, this.value)"
+                  placeholder="${q.placeholder}"
+                  ${state.loading ? 'disabled' : ''}
+                  class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-[#22b2f5] focus:outline-none text-sm sm:text-base font-semibold text-slate-900 placeholder:text-slate-400 placeholder:font-normal bg-slate-50/50 focus:bg-white transition-colors"
+                />
+                <button
+                  type="submit"
+                  ${state.loading ? 'disabled' : ''}
+                  class="px-5 py-3 rounded-xl bg-[#22b2f5] hover:bg-[#0284C7] disabled:opacity-60 text-white font-extrabold text-xs sm:text-sm shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+                >
+                  ${
+                    state.loading
+                      ? `<svg class="w-4 h-4 spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/></svg><span>Checking...</span>`
+                      : `<span>Check Answer / Перевірити</span>`
+                  }
+                </button>
+              </form>
+
+              <!-- Validation message placeholder -->
+              <p id="error-msg-${q.id}" class="hidden mt-1.5 text-xs font-bold text-rose-600"></p>
+
+              <!-- AI Feedback Box -->
+              ${feedbackHtml}
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function updateInputState(id, val) {
+      if (!practiceState[id]) practiceState[id] = { input: '', loading: false, feedback: null };
+      practiceState[id].input = val;
+    }
+
+    function clearSingleFeedback(id) {
+      if (practiceState[id]) {
+        practiceState[id].feedback = null;
+      }
+      renderPracticeCards();
+      updateProgress();
+      const inputEl = document.getElementById(`input-${id}`);
+      if (inputEl) inputEl.focus();
+    }
+
+    // Handle Form Submission & Call Gemini API with Exponential Backoff
+    async function handleCheckAnswer(event, questionId) {
+      event.preventDefault();
+      const q = practiceQuestions.find(item => item.id === questionId);
+      const inputEl = document.getElementById(`input-${questionId}`);
+      const errorEl = document.getElementById(`error-msg-${questionId}`);
+      const studentText = (inputEl ? inputEl.value : '').trim();
+
+      if (!studentText) {
+        if (errorEl) {
+          errorEl.textContent = 'Будь ласка, напиши речення англійською мовою перед перевіркою! / Please write a sentence first.';
+          errorEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (errorEl) errorEl.classList.add('hidden');
+
+      practiceState[questionId] = {
+        input: studentText,
+        loading: true,
+        feedback: null
+      };
+      renderPracticeCards();
+
+      try {
+        const aiResult = await evaluateWithGemini(q, studentText);
+        practiceState[questionId] = {
+          input: studentText,
+          loading: false,
+          feedback: aiResult
+        };
+      } catch (err) {
+        // Fallback client-side check if API fails or is offline
+        const fallbackResult = runLocalFallbackCheck(q, studentText);
+        practiceState[questionId] = {
+          input: studentText,
+          loading: false,
+          feedback: fallbackResult
+        };
+      }
+
+      renderPracticeCards();
+      updateProgress();
+    }
+
+    // Call Gemini 3 Flash Preview with Structured JSON Output & Exponential Backoff
+    async function evaluateWithGemini(questionObj, studentAnswer) {
+      const apiKey = ""; // Runtime-provided API key
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const systemPrompt = `You are Kate, a warm, encouraging English teacher for Ukrainian A1-A2 beginner students.
+Your job is to check a student's English answer to a practice question.
+Focus especially on:
+1. Proper use of TO BE (am/is/are) vs Active Verbs in Present Simple (do NOT mix "am/is/are" with a base active verb like "I am work").
+2. Subject-verb agreement (adding -s/-es for he/she/it, e.g., "My mother cooks").
+3. Basic English word order (Subject + Verb + Object + Place + Time).
+4. Answering the question meaningfully using simple vocabulary.
+
+Be friendly, clear, and concise. Give explanations in BOTH simple English and natural Ukrainian.`;
+
+      const userQuery = `Question asked to student: "${questionObj.questionEn}" (${questionObj.questionUa})
+Grammar/Vocabulary focus: ${questionObj.type} — ${questionObj.hint}
+Student's sentence: "${studentAnswer}"
+
+Analyze the student's sentence and return JSON.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: {
+          parts: [{ text: systemPrompt }]
+        },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              isCorrect: {
+                type: "BOOLEAN",
+                description: "True if the sentence is grammatically acceptable for A2 level and answers the question; false if there is a grammar/spelling/word-order mistake."
+              },
+              correctedSentence: {
+                type: "STRING",
+                description: "The corrected or slightly more natural version of the student's sentence with proper capitalization and punctuation."
+              },
+              explanationEn: {
+                type: "STRING",
+                description: "Short, friendly feedback in simple English explaining why it is right or what mistake to fix."
+              },
+              explanationUa: {
+                type: "STRING",
+                description: "Short, friendly explanation in Ukrainian explaining the grammar rule (TO BE vs active verb, -s ending, word order, etc.) and praising the student."
+              }
+            },
+            required: ["isCorrect", "correctedSentence", "explanationEn", "explanationUa"]
+          }
+        }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const data = await response.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawText) throw new Error('Empty AI response');
+
+          return JSON.parse(rawText);
+        } catch (error) {
+          if (attempt < delays.length) {
+            await new Promise(res => setTimeout(res, delays[attempt]));
+          } else {
+            throw error;
+          }
+        }
+      }
+    }
+
+    // Rule-based local fallback analyzer if offline
+    function runLocalFallbackCheck(questionObj, text) {
+      const trimmed = text.trim();
+      const lower = trimmed.toLowerCase();
+      const capitalized = trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+      const withPunctuation = /[.!?]$/.test(capitalized) ? capitalized : capitalized + '.';
+
+      // Check common mistake: mixing am/is/are with base active verb
+      const mixRegex = /\b(i am|i'm|he is|she is|we are|they are|you are)\s+(work|study|play|read|watch|cook|drink|eat|travel|swim|walk|listen|speak|sleep|live)\b/i;
+      const match = trimmed.match(mixRegex);
+
+      if (match) {
+        const fixed = withPunctuation.replace(mixRegex, (full, subjBe, verb) => {
+          const subj = subjBe.split(/\s+|'/)[0];
+          const isThird = /^(he|she|it)$/i.test(subj);
+          return `${subj} ${isThird ? verb + 's' : verb}`;
+        });
+        return {
+          isCorrect: false,
+          correctedSentence: fixed,
+          explanationEn: `Remember not to use "am/is/are" before an active verb like "${match[2]}". Use Present Simple directly!`,
+          explanationUa: `Пам'ятай: ми не ставимо "am / is / are" перед активним дієсловом "${match[2]}". У Present Simple використовуй дієслово напряму без to be!`
+        };
+      }
+
+      if (trimmed.split(/\s+/).length < 2) {
+        return {
+          isCorrect: false,
+          correctedSentence: withPunctuation,
+          explanationEn: 'Try to write a complete sentence with a Subject + Verb (e.g., "I read books.").',
+          explanationUa: 'Спробуй написати повне речення з підметом і присудком (наприклад: "I read books.").'
+        };
+      }
+
+      return {
+        isCorrect: true,
+        correctedSentence: withPunctuation,
+        explanationEn: 'Great job! Your sentence structure looks good and answers the question clearly.',
+        explanationUa: 'Чудова робота! Структура твого речення правильна і ти добре відповів(ла) на запитання.'
+      };
+    }
+
+    // Update top progress bar & completion banner
+    function updateProgress() {
+      const total = practiceQuestions.length;
+      const completed = Object.values(practiceState).filter(s => s && s.feedback !== null).length;
+
+      document.getElementById('completed-count').textContent = `${completed} / ${total}`;
+      const percent = Math.round((completed / total) * 100);
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+
+      const banner = document.getElementById('completion-banner');
+      if (completed === total) {
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    // Modal Controls
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmReset() {
+      closeResetModal();
+      practiceState = {};
+      renderPracticeCards();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
