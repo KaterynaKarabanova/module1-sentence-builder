@@ -294,7 +294,7 @@
 
   <script>
     // Вставте сюди посилання вашого Cloudflare Worker (наприклад, https://kates-english-proxy.xxx.workers.dev)
-    const CHECK_ENDPOINT_URL = "https://YOUR-WORKER-URL-HERE";
+    const CHECK_ENDPOINT_URL = "https://bold-cell-18ab.ikatya7575.workers.dev";
 
     const VERBS = [
       { en: "read", ua: "читати", emoji: "📖" },
@@ -398,7 +398,7 @@
         return;
       }
 
-      if (!CHECK_ENDPOINT_URL || CHECK_ENDPOINT_URL.includes("YOUR-WORKER-URL-HERE")) {
+      if (!CHECK_ENDPOINT_URL || CHECK_ENDPOINT_URL.includes("bold-cell-18ab.ikatya7575.workers.dev")) {
         fbEl.className = "feedback-box visible error";
         fbEl.innerHTML = `<div class="fb-status">⚠️ Ще не вказано адресу перевірки (Worker URL).</div>`;
         return;
